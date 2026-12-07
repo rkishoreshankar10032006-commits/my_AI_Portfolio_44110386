@@ -1,0 +1,123 @@
+player,team,format,matches,runs,strike_rate,wickets,economy
+Virat Kohli,India,T20,125,4188,137.04,4,8.05
+Virat Kohli,India,ODI,295,13906,93.54,5,6.22
+Virat Kohli,India,Test,118,9040,55.65,0,0.00
+Rohit Sharma,India,T20,159,4231,140.89,1,11.30
+Rohit Sharma,India,ODI,265,10866,92.43,9,5.19
+Rohit Sharma,India,Test,64,4270,57.15,2,3.42
+Jasprit Bumrah,India,T20,70,8,66.67,89,6.27
+Jasprit Bumrah,India,ODI,89,91,72.80,149,4.59
+Jasprit Bumrah,India,Test,42,276,47.58,185,2.76
+Ravindra Jadeja,India,T20,74,515,127.16,54,7.13
+Ravindra Jadeja,India,ODI,197,2756,85.06,220,4.88
+Ravindra Jadeja,India,Test,77,3235,56.82,314,2.52
+Hardik Pandya,India,T20,105,1625,146.52,87,8.16
+Hardik Pandya,India,ODI,86,1769,110.35,84,5.55
+KL Rahul,India,T20,72,2265,139.12,0,0.00
+KL Rahul,India,ODI,77,2851,87.56,0,0.00
+KL Rahul,India,Test,53,2981,52.40,0,0.00
+Shubman Gill,India,T20,21,578,139.27,0,0.00
+Shubman Gill,India,ODI,47,2328,101.74,0,0.00
+Shubman Gill,India,Test,29,1800,60.15,0,0.00
+Suryakumar Yadav,India,T20,74,2544,168.58,0,0.00
+Arshdeep Singh,India,T20,56,64,88.89,87,8.32
+Kuldeep Yadav,India,T20,40,46,85.18,69,6.77
+Kuldeep Yadav,India,ODI,106,204,61.26,172,5.01
+Mohammed Shami,India,ODI,101,220,84.94,195,5.55
+Mohammed Shami,India,Test,64,750,62.30,229,3.30
+Ravichandran Ashwin,India,Test,104,3474,54.12,533,2.83
+Rishabh Pant,India,T20,76,1209,127.26,0,0.00
+Rishabh Pant,India,Test,38,2693,73.92,0,0.00
+Travis Head,Australia,T20,38,1093,160.50,1,8.50
+Travis Head,Australia,ODI,69,2645,103.88,22,5.42
+Travis Head,Australia,Test,52,3411,66.20,14,3.35
+Steve Smith,Australia,T20,67,1094,125.45,17,8.94
+Steve Smith,Australia,ODI,163,5623,87.35,28,5.44
+Steve Smith,Australia,Test,112,9704,53.68,19,3.88
+David Warner,Australia,T20,110,3277,142.47,0,0.00
+David Warner,Australia,ODI,161,6932,97.26,0,0.00
+Pat Cummins,Australia,T20,57,158,122.48,66,7.46
+Pat Cummins,Australia,ODI,88,504,76.83,141,5.23
+Pat Cummins,Australia,Test,64,1320,49.80,277,2.88
+Mitchell Starc,Australia,T20,65,98,94.23,79,7.74
+Mitchell Starc,Australia,ODI,125,546,81.49,241,5.26
+Mitchell Starc,Australia,Test,91,2180,55.40,364,3.41
+Adam Zampa,Australia,T20,92,69,80.23,111,7.31
+Adam Zampa,Australia,ODI,106,338,76.64,181,5.54
+Josh Hazlewood,Australia,T20,52,29,76.31,67,7.55
+Josh Hazlewood,Australia,ODI,88,125,65.79,138,4.73
+Josh Hazlewood,Australia,Test,70,489,37.80,273,2.78
+Glenn Maxwell,Australia,T20,113,2600,155.13,43,7.51
+Glenn Maxwell,Australia,ODI,142,3951,126.70,74,5.56
+Nathan Lyon,Australia,Test,131,1525,43.10,532,2.93
+Marnus Labuschagne,Australia,ODI,56,1748,83.40,2,6.10
+Marnus Labuschagne,Australia,Test,52,4215,52.85,13,3.70
+Jos Buttler,England,T20,124,3264,146.30,0,0.00
+Jos Buttler,England,ODI,181,5022,117.11,0,0.00
+Joe Root,England,ODI,171,6522,86.78,27,5.76
+Joe Root,England,Test,149,12754,57.18,71,3.34
+Ben Stokes,England,T20,43,585,128.00,26,8.39
+Ben Stokes,England,ODI,114,3463,95.08,74,6.05
+Ben Stokes,England,Test,109,6586,59.48,207,3.26
+Phil Salt,England,T20,38,1106,165.32,0,0.00
+Harry Brook,England,T20,39,707,146.07,0,0.00
+Harry Brook,England,ODI,20,719,106.51,0,0.00
+Harry Brook,England,Test,21,2108,88.90,1,3.50
+Adil Rashid,England,T20,117,118,89.39,126,7.39
+Adil Rashid,England,ODI,143,827,93.76,205,5.67
+Mark Wood,England,T20,34,47,120.51,50,8.42
+Mark Wood,England,ODI,66,247,82.60,77,5.52
+Mark Wood,England,Test,37,710,82.18,119,3.47
+Jofra Archer,England,T20,29,48,117.07,36,7.80
+Jofra Archer,England,ODI,27,108,87.80,47,4.91
+James Anderson,England,Test,188,1353,39.22,704,2.79
+Kane Williamson,New Zealand,T20,93,2575,123.08,6,8.25
+Kane Williamson,New Zealand,ODI,165,6810,81.42,37,5.39
+Kane Williamson,New Zealand,Test,102,8881,51.72,30,3.43
+Devon Conway,New Zealand,T20,50,1408,127.65,0,0.00
+Devon Conway,New Zealand,ODI,33,1281,88.10,0,0.00
+Devon Conway,New Zealand,Test,25,1842,50.88,0,0.00
+Rachin Ravindra,New Zealand,T20,26,315,126.50,13,6.88
+Rachin Ravindra,New Zealand,ODI,29,986,104.22,19,5.71
+Rachin Ravindra,New Zealand,Test,12,1025,63.45,10,3.62
+Trent Boult,New Zealand,T20,61,58,82.85,83,7.68
+Trent Boult,New Zealand,ODI,114,213,70.76,211,4.93
+Tim Southee,New Zealand,T20,126,303,134.66,164,8.00
+Tim Southee,New Zealand,ODI,161,740,94.75,221,5.47
+Tim Southee,New Zealand,Test,104,2212,82.10,385,3.01
+Mitchell Santner,New Zealand,T20,104,672,126.79,115,6.98
+Mitchell Santner,New Zealand,ODI,107,1385,92.33,110,4.88
+Matt Henry,New Zealand,ODI,84,264,95.65,149,5.15
+Matt Henry,New Zealand,Test,28,539,65.25,112,3.12
+Quinton de Kock,South Africa,T20,92,2584,138.32,0,0.00
+Quinton de Kock,South Africa,ODI,155,6770,96.64,0,0.00
+Aiden Markram,South Africa,T20,54,1318,144.83,12,7.14
+Aiden Markram,South Africa,ODI,72,2260,96.58,19,5.55
+Aiden Markram,South Africa,Test,41,2643,58.77,4,3.15
+Heinrich Klaasen,South Africa,T20,52,962,143.79,0,0.00
+Heinrich Klaasen,South Africa,ODI,57,1988,117.70,0,0.00
+David Miller,South Africa,T20,125,2437,140.46,0,0.00
+David Miller,South Africa,ODI,173,4490,103.19,0,0.00
+Kagiso Rabada,South Africa,T20,65,152,115.15,71,8.29
+Kagiso Rabada,South Africa,ODI,101,375,85.61,157,5.02
+Kagiso Rabada,South Africa,Test,66,972,56.80,313,3.30
+Keshav Maharaj,South Africa,T20,39,89,97.80,38,6.75
+Keshav Maharaj,South Africa,ODI,44,248,89.20,55,4.61
+Keshav Maharaj,South Africa,Test,54,1212,51.60,185,3.10
+Anrich Nortje,South Africa,T20,42,40,86.95,53,7.18
+Babar Azam,Pakistan,T20,126,4192,129.18,0,0.00
+Babar Azam,Pakistan,ODI,120,5809,88.62,0,0.00
+Babar Azam,Pakistan,Test,55,3997,54.82,0,0.00
+Mohammad Rizwan,Pakistan,T20,104,3329,126.14,0,0.00
+Mohammad Rizwan,Pakistan,ODI,80,2249,87.35,0,0.00
+Mohammad Rizwan,Pakistan,Test,35,2022,55.20,0,0.00
+Fakhar Zaman,Pakistan,T20,92,1848,132.94,0,0.00
+Fakhar Zaman,Pakistan,ODI,82,3492,93.44,1,4.66
+Shaheen Afridi,Pakistan,T20,73,205,119.88,97,7.67
+Shaheen Afridi,Pakistan,ODI,56,227,90.43,112,5.48
+Shaheen Afridi,Pakistan,Test,30,231,42.30,115,3.26
+Haris Rauf,Pakistan,T20,75,84,84.84,107,8.24
+Haris Rauf,Pakistan,ODI,41,49,53.84,77,5.76
+Shadab Khan,Pakistan,T20,104,675,139.75,107,7.22
+Shadab Khan,Pakistan,ODI,70,855,83.98,85,5.23
+Imad Wasim,Pakistan,T20,75,554,131.59,73,6.23
