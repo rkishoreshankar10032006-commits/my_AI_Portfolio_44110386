@@ -52,12 +52,19 @@ def get_groq_model() -> str:
     return get_secret_or_env("GROQ_MODEL", DEFAULT_GROQ_MODEL) or DEFAULT_GROQ_MODEL
 
 
-def get_groq_client() -> Groq:
-    """Create a Groq client using st.secrets or .env without hardcoding any key."""
+def has_configured_api_key() -> bool:
+    """Return True if a non-placeholder GROQ_API_KEY is available in st.secrets or .env."""
     api_key = get_secret_or_env("GROQ_API_KEY")
+    return bool(api_key and api_key != "your_groq_api_key_here")
+
+
+def get_groq_client(api_key_override: str | None = None) -> Groq:
+    """Create a Groq client using st.secrets, .env, or an explicit session key override."""
+    api_key = (api_key_override or "").strip() or get_secret_or_env("GROQ_API_KEY")
     if not api_key or api_key == "your_groq_api_key_here":
         raise GroqConfigError(
-            "GROQ_API_KEY is not configured. Add it to .env locally or Streamlit App Secrets."
+            "GROQ_API_KEY is not configured. Add it to .env locally, Streamlit App Secrets, "
+            "or enter it in the sidebar for this session."
         )
     return Groq(api_key=api_key)
 

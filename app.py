@@ -16,7 +16,9 @@ from groq_service import (
     generate_match_preview,
     generate_player_comparison,
     generate_qa_answer,
+    get_groq_client,
     get_groq_model,
+    has_configured_api_key,
 )
 from stats_engine import (
     PROMPT_COLUMNS,
@@ -133,6 +135,16 @@ def main() -> None:
         )
         st.divider()
         st.markdown(f"**LLM Provider:** Groq API (`{get_groq_model()}`)")
+        session_api_key = ""
+        if has_configured_api_key():
+            st.success("GROQ_API_KEY loaded from `.env` or `st.secrets`.")
+        else:
+            st.warning("No `GROQ_API_KEY` found in `.env` or `st.secrets`.")
+            session_api_key = st.text_input(
+                "Enter Groq API Key (session only)",
+                type="password",
+                help="Stored only in browser session memory; never saved to disk.",
+            )
         st.caption(
             "Rule: Every statistic in AI text comes strictly from the uploaded CSV. "
             "All counts, averages, filters, and rankings are computed by pandas."
@@ -173,7 +185,9 @@ def main() -> None:
     col_m4.metric("Formats", ", ".join(sorted(df["format"].unique().tolist())))
 
     with st.expander("Preview Uploaded CSV & Pandas-Computed Proxies / Rankings", expanded=False):
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width="stretch", hide_index=True)
+
+    active_client = get_groq_client(session_api_key) if session_api_key.strip() else None
 
     tab_qa, tab_leaderboards, tab_compare, tab_preview = st.tabs(
         ["🔍 Q&A Stats Filter", "🏆 Format Leaderboards", "⚖️ Player Comparison", "📝 Match-Preview Note"]
@@ -195,7 +209,7 @@ def main() -> None:
             st.session_state["qa_query"] = examples[0]
 
         for idx, ex in enumerate(examples):
-            if example_cols[idx].button(ex, key=f"ex_btn_{idx}", use_container_width=True):
+            if example_cols[idx].button(ex, key=f"ex_btn_{idx}", width="stretch"):
                 st.session_state["qa_query"] = ex
 
         question = st.text_input(
@@ -212,7 +226,7 @@ def main() -> None:
                 teams_list = sorted(df["team"].unique().tolist())
                 try:
                     with st.spinner("Converting question into pandas filter JSON via Groq..."):
-                        raw_filter = generate_filter_json(question, teams_list)
+                        raw_filter = generate_filter_json(question, teams_list, client=active_client)
                         filtered_df, clean_spec, summary = apply_filter_spec(df, raw_filter)
                 except (GroqConfigError, GroqRequestError, GroqOutputError, ValueError) as err:
                     st.error(str(err))
@@ -231,7 +245,7 @@ def main() -> None:
                                 "Data as per uploaded file."
                             )
                         else:
-                            st.dataframe(filtered_df, use_container_width=True, hide_index=True)
+                            st.dataframe(filtered_df, width="stretch", hide_index=True)
 
                     if not clean_spec.get("unsupported_reason") and not filtered_df.empty:
                         m1, m2, m3, m4 = st.columns(4)
@@ -243,7 +257,9 @@ def main() -> None:
                         prompt_rows = filtered_df[PROMPT_COLUMNS].to_dict(orient="records")
                         try:
                             with st.spinner("Summarizing filtered results via Groq..."):
-                                answer = generate_qa_answer(question, clean_spec, summary, prompt_rows)
+                                answer = generate_qa_answer(
+                                    question, clean_spec, summary, prompt_rows, client=active_client
+                                )
                             st.success(answer)
                             render_data_label(active_source)
                         except (GroqConfigError, GroqRequestError, GroqOutputError) as err:
@@ -266,14 +282,14 @@ def main() -> None:
             b_col1, b_col2 = st.columns(2)
             with b_col1:
                 st.markdown(f"**Top Run Scorers ({selected_fmt})**")
-                st.dataframe(boards["top_runs"], use_container_width=True, hide_index=True)
+                st.dataframe(boards["top_runs"], width="stretch", hide_index=True)
                 st.markdown(f"**Top Batting Average Proxy (`runs / matches`) — {selected_fmt}**")
-                st.dataframe(boards["top_avg_proxy"], use_container_width=True, hide_index=True)
+                st.dataframe(boards["top_avg_proxy"], width="stretch", hide_index=True)
             with b_col2:
                 st.markdown(f"**Top Wicket Takers ({selected_fmt})**")
-                st.dataframe(boards["top_wickets"], use_container_width=True, hide_index=True)
+                st.dataframe(boards["top_wickets"], width="stretch", hide_index=True)
                 st.markdown(f"**Best Bowling Economy ({selected_fmt}, wickets > 0)**")
-                st.dataframe(boards["best_economy"], use_container_width=True, hide_index=True)
+                st.dataframe(boards["best_economy"], width="stretch", hide_index=True)
 
             render_data_label(active_source)
 
@@ -311,17 +327,17 @@ def main() -> None:
                         )
 
                 if not comp_df.empty:
-                    st.dataframe(comp_df, use_container_width=True, hide_index=True)
+                    st.dataframe(comp_df, width="stretch", hide_index=True)
                     ch1, ch2 = st.columns(2)
                     with ch1:
                         st.plotly_chart(
                             build_comparison_bar_chart(comp_summary, player_a, player_b),
-                            use_container_width=True,
+                            width="stretch",
                         )
                     with ch2:
                         st.plotly_chart(
                             build_comparison_radar_chart(df, comp_summary, player_a, player_b),
-                            use_container_width=True,
+                            width="stretch",
                         )
 
                     if st.button("Generate AI Player Comparison", type="primary", key="btn_cmp_ai"):
@@ -333,6 +349,7 @@ def main() -> None:
                                     fmt_scope,
                                     comp_summary,
                                     comp_df.to_dict(orient="records"),
+                                    client=active_client,
                                 )
                             st.success(comp_text)
                             render_data_label(active_source)
@@ -373,7 +390,9 @@ def main() -> None:
                 elif st.button("Generate Match-Preview Note", type="primary", key="btn_mp_ai"):
                     try:
                         with st.spinner("Writing concise match-preview note via Groq..."):
-                            preview_note = generate_match_preview(team_a, team_b, mp_fmt, team_summary)
+                            preview_note = generate_match_preview(
+                                team_a, team_b, mp_fmt, team_summary, client=active_client
+                            )
                         word_count = len(preview_note.split())
                         st.info(preview_note)
                         st.caption(f"Word count: **{word_count} / 150 words**")
