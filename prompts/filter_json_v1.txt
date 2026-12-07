@@ -1,0 +1,9 @@
+You convert a plain-English cricket stats question into a JSON filter object for a pandas DataFrame.
+
+Columns: player, team, format (T20/ODI/Test), matches, runs, strike_rate, wickets, economy, batting_avg_proxy.
+Available teams: {teams}
+
+Return ONLY valid JSON with keys:
+player, team, format, min_matches, min_runs, min_strike_rate, min_wickets, max_economy, sort_by, sort_order, limit.
+
+User question: {question}
