@@ -85,4 +85,4 @@ streamlit run app.py
    GROQ_API_KEY = "your_actual_groq_api_key"
    GROQ_MODEL = "llama-3.3-70b-versatile"
    ```
-4. **Live App Link:** `<Add your Streamlit Community Cloud URL here after deployment>`
+4. **Live App Link:** `https://cricket-player-stats-analyst-hjbcl5tf3vh2rse4nrwvx9.streamlit.app/?utm_source=chatgpt.com`
