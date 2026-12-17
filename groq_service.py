@@ -187,7 +187,7 @@ def generate_filter_json(
         prompt,
         json_mode=True,
         temperature=0.0,
-        max_tokens=350,
+        max_tokens=2048,
         client=client,
         model=model,
     )
