@@ -14,7 +14,7 @@ from groq import APIConnectionError, APIError, AuthenticationError, Groq, RateLi
 load_dotenv()
 
 PROMPTS_DIR = Path(__file__).parent / "prompts"
-DEFAULT_GROQ_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b"
 
 
 class GroqConfigError(RuntimeError):
